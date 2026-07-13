@@ -1,0 +1,87 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "username": "Historia Perfumery Team",
+  "default_agent": "002-solution-architect",
+
+  "skills": {
+    "paths": [
+      ".opencode/skills",
+      "skills"
+    ]
+  },
+
+  "references": {
+    "docs": {
+      "path": "docs",
+      "description": "Gunakan untuk semua referensi produk, arsitektur, UI, database, API, deployment — 20 dokumen stage dari 01 Business Discovery hingga 20 Production Implementation"
+    },
+    "project-rules": {
+      "path": "project-rules.md",
+      "description": "Coding standards, naming conventions, folder structure, git rules, accessibility, performance, security rules"
+    },
+    "project-index": {
+      "path": "project-index.md",
+      "description": "Cross-reference map seluruh execution system — mapping docs, tasks, agents, skills, workflows, checklists"
+    },
+    "task-roadmap": {
+      "path": "TASK.md",
+      "description": "Master roadmap 6 fase, 33 task, dependencies, priority matrix, definition of done"
+    },
+    "opencode-agents": {
+      "path": ".opencode/agents",
+      "description": "11 runnable AI agents untuk Historia — product-manager, solution-architect, frontend-engineer, backend-engineer, database-engineer, ai-engineer, devops-engineer, qa-engineer, ux-designer, security-engineer, performance-engineer. Panggil via /agent <name>."
+    },
+    "opencode-commands": {
+      "path": ".opencode/commands",
+      "description": "Perintah runnable: agent, skill, workflow, checklist, task. Panggil via /<command> <args>."
+    },
+    "opencode-skills": {
+      "path": ".opencode/skills",
+      "description": "12 reusable skills: build-react-component, create-api-endpoint, design-database-table, write-unit-test, write-e2e-test, implement-authentication, implement-payment, implement-shipping, implement-animation, review-accessibility, review-performance, optimize-database-query. Panggil via /skill <name>."
+    },
+    "agents": {
+      "path": "agents",
+      "description": "Definisi 11 AI agents reference untuk project Historia — product manager hingga performance engineer"
+    },
+    "workflows": {
+      "path": "workflows",
+      "description": "6 workflow proses: feature development, code review, deployment, hotfix, UI review, release. Panggil via /workflow <name>."
+    },
+    "checklists": {
+      "path": "checklists",
+      "description": "6 checklist kualitas: frontend, backend, database, API, deployment, security. Panggil via /checklist <name>."
+    },
+    "tasks": {
+      "path": "TASKS",
+      "description": "33 task atomik untuk implementasi Historia — dari 001-project-scaffolding hingga 033-documentation-handover. Panggil via /task <number>."
+    }
+  },
+
+  "command": {
+    "start-story": {
+      "description": "Memulai task baru dari roadmap. Gunakan: /start-story <task-number> untuk memulai implementasi task tertentu dari /TASKS/",
+      "agent": "002-solution-architect",
+      "template": "Lihat task $ARGUMENTS di /TASKS/. Baca task file lengkap, pahami dependencies, lalu buat rencana implementasi detail. Tentukan agent mana yang perlu terlibat, skill apa yang diperlukan, dan workflow mana yang diikuti."
+    },
+    "review-task": {
+      "description": "Review task yang sudah selesai. Gunakan: /review-task <task-number> untuk mengecek kelengkapan task",
+      "agent": "008-qa-engineer",
+      "template": "Review task $ARGUMENTS. Baca task file di /TASKS/, lalu periksa: apakah semua acceptance criteria terpenuhi? Apakah Definition of Done complete? Apakah ada test yang kurang? Gunakan checklist yang relevan dari /checklists/."
+    },
+    "deploy-check": {
+      "description": "Cek kesiapan deployment. Gunakan: /deploy-check untuk menjalankan deployment checklist",
+      "agent": "007-devops-engineer",
+      "template": "Jalankan deployment readiness check. Baca /checklists/005-deployment-checklist.md dan /checklists/006-security-checklist.md. Verifikasi setiap item. Laporkan status."
+    },
+    "plan": {
+      "description": "Buat rencana implementasi untuk task tertentu. Gunakan: /plan <task-number>",
+      "agent": "002-solution-architect",
+      "template": "Buat rencana implementasi detail untuk task $ARGUMENTS. Baca task file di /TASKS/, lalu tentukan: (1) agent yang terlibat, (2) skill yang diperlukan, (3) urutan implementasi, (4) dependencies yang harus selesai, (5) estimasi effort, (6) risiko dan mitigasi."
+    },
+    "review": {
+      "description": "Review implementasi menggunakan checklist tertentu. Gunakan: /review <frontend|backend|database|api|deployment|security>",
+      "agent": "008-qa-engineer",
+      "template": "Lakukan review menggunakan /checklists/$ARGUMENTS-checklist.md. Baca setiap item di checklist, verifikasi implementasi saat ini terhadap setiap item, laporkan status pass/fail dengan bukti. Untuk item yang fail, berikan langkah perbaikan spesifik."
+    }
+  }
+}

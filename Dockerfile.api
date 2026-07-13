@@ -1,0 +1,14 @@
+FROM node:20-alpine AS base
+WORKDIR /app
+COPY backend/package*.json ./
+RUN npm ci --only=production && npm cache clean --force
+
+FROM base AS build
+COPY backend/ ./
+RUN npm ci && npm run build
+
+FROM gcr.io/distroless/nodejs20-debian11 AS production
+COPY --from=build /app/dist ./dist
+COPY --from=base /app/node_modules ./node_modules
+EXPOSE 4000
+CMD ["dist/index.js"]

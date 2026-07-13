@@ -1,0 +1,145 @@
+import type { Config } from 'tailwindcss'
+
+const config: Config = {
+  content: ['./src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        bg: {
+          primary: '#F6F2EC',
+          secondary: '#EFE8DE',
+          tertiary: '#E8E1D8',
+          elevated: '#FFFFFF',
+          inverse: '#26231F',
+          overlay: 'rgba(29, 29, 27, 0.4)',
+        },
+        text: {
+          primary: '#1D1D1B',
+          secondary: '#7A7368',
+          tertiary: '#A39B8F',
+          inverse: '#F6F2EC',
+          disabled: '#C4BDB2',
+        },
+        border: {
+          default: '#DDD4C6',
+          hover: '#C4BDB2',
+          focus: '#7A7368',
+          inverse: '#F6F2EC',
+        },
+        interactive: {
+          primary: '#26231F',
+          hover: '#3A3631',
+          pressed: '#1A1815',
+          disabled: '#C4BDB2',
+        },
+        accent: {
+          amber: '#C4A67D',
+          clay: '#B8956A',
+          sage: '#8BA888',
+          'dusty-rose': '#B86C6C',
+          ochre: '#C4A46C',
+          'powder-blue': '#7A9DB5',
+        },
+        semantic: {
+          success: '#5B8C5A',
+          warning: '#C4A46C',
+          error: '#B86C6C',
+          info: '#7A9DB5',
+        },
+      },
+      fontFamily: {
+        display: ['IvyPresto Display', 'serif'],
+        heading: ['IvyPresto', 'serif'],
+        editorial: ['Cormorant Garamond', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
+      fontSize: {
+        'hero-xl': ['4.5rem', { lineHeight: '1.05', letterSpacing: '-0.02em' }],
+        'hero-lg': ['3.75rem', { lineHeight: '1.08', letterSpacing: '-0.02em' }],
+        'hero-md': ['3rem', { lineHeight: '1.1', letterSpacing: '-0.015em' }],
+        'heading-1': ['2.5rem', { lineHeight: '1.2', letterSpacing: '-0.01em' }],
+        'heading-2': ['2rem', { lineHeight: '1.25', letterSpacing: '-0.01em' }],
+        'heading-3': ['1.5rem', { lineHeight: '1.3', letterSpacing: '0' }],
+        'heading-4': ['1.25rem', { lineHeight: '1.4', letterSpacing: '0' }],
+        'body-lg': ['1.125rem', { lineHeight: '1.7' }],
+        'body-base': ['1rem', { lineHeight: '1.7' }],
+        'body-sm': ['0.875rem', { lineHeight: '1.6' }],
+        'caption': ['0.75rem', { lineHeight: '1.5' }],
+      },
+      spacing: {
+        '2': '2px',
+        '4': '4px',
+        '8': '8px',
+        '12': '12px',
+        '16': '16px',
+        '20': '20px',
+        '24': '24px',
+        '32': '32px',
+        '40': '40px',
+        '48': '48px',
+        '64': '64px',
+        '80': '80px',
+        '96': '96px',
+        '128': '128px',
+        '160': '160px',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+      },
+      boxShadow: {
+        'sm': '0 1px 2px rgba(29,29,27,0.05)',
+        'md': '0 2px 8px rgba(29,29,27,0.08)',
+        'lg': '0 4px 16px rgba(29,29,27,0.1)',
+        'xl': '0 8px 32px rgba(29,29,27,0.12)',
+        '2xl': '0 16px 48px rgba(29,29,27,0.15)',
+        'inner': 'inset 0 1px 4px rgba(29,29,27,0.06)',
+      },
+      opacity: {
+        '5': '0.05',
+        '10': '0.10',
+        '20': '0.20',
+        '30': '0.30',
+        '40': '0.40',
+        '50': '0.50',
+        '60': '0.60',
+        '70': '0.70',
+        '80': '0.80',
+        '90': '0.90',
+      },
+      blur: {
+        'sm': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+      },
+      maxWidth: {
+        'container': '1600px',
+      },
+      keyframes: {
+        'fade-up': {
+          '0%': { opacity: '0', transform: 'translateY(32px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'fade-in': {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        'typing-dot': {
+          '0%, 60%, 100%': { transform: 'translateY(0)', opacity: '0.4' },
+          '30%': { transform: 'translateY(-8px)', opacity: '1' },
+        },
+      },
+      animation: {
+        'fade-up': 'fade-up 0.8s ease-out',
+        'fade-in': 'fade-in 0.5s ease-out',
+        'typing-dot': 'typing-dot 1.4s ease-in-out infinite',
+      },
+    },
+  },
+  plugins: [],
+}
+
+export default config

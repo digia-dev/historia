@@ -1,0 +1,70 @@
+import { pgTable, uuid, varchar, text, timestamp, integer, boolean, jsonb } from 'drizzle-orm/pg-core'
+
+export const users = pgTable('users', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  email: varchar('email', { length: 255 }).notNull().unique(),
+  passwordHash: text('password_hash').notNull(),
+  name: varchar('name', { length: 255 }).notNull(),
+  phone: varchar('phone', { length: 20 }).notNull(),
+  role: varchar('role', { length: 20 }).notNull().default('customer'),
+  isEmailVerified: boolean('is_email_verified').notNull().default(false),
+  isPhoneVerified: boolean('is_phone_verified').notNull().default(false),
+  consentGiven: boolean('consent_given').notNull().default(false),
+  consentDate: timestamp('consent_date'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+})
+
+export const orders = pgTable('orders', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  userId: uuid('user_id').references(() => users.id).notNull(),
+  items: jsonb('items').notNull(),
+  total: integer('total').notNull(),
+  status: varchar('status', { length: 30 }).notNull().default('pending'),
+  paymentMethod: varchar('payment_method', { length: 50 }),
+  shippingAddress: text('shipping_address').notNull(),
+  shippingCarrier: varchar('shipping_carrier', { length: 30 }),
+  shippingCost: integer('shipping_cost'),
+  trackingCode: varchar('tracking_code', { length: 100 }),
+  paymentUrl: text('payment_url'),
+  paymentExpiry: timestamp('payment_expiry'),
+  paidAt: timestamp('paid_at'),
+  shippedAt: timestamp('shipped_at'),
+  deliveredAt: timestamp('delivered_at'),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+})
+
+export const rasaSessions = pgTable('rasa_sessions', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  userId: uuid('user_id').references(() => users.id).notNull(),
+  currentPhase: varchar('current_phase', { length: 20 }).notNull().default('SAPA'),
+  messages: jsonb('messages').notNull().default([]),
+  moodboardUrls: jsonb('moodboard_urls').notNull().default([]),
+  storyKeywords: jsonb('story_keywords').notNull().default([]),
+  emotionTags: jsonb('emotion_tags').notNull().default([]),
+  topNotes: jsonb('top_notes').notNull().default([]),
+  middleNotes: jsonb('middle_notes').notNull().default([]),
+  baseNotes: jsonb('base_notes').notNull().default([]),
+  generatedFormula: text('generated_formula'),
+  perfumeName: varchar('perfume_name', { length: 255 }),
+  isComplete: boolean('is_complete').notNull().default(false),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+})
+
+export const products = pgTable('products', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  name: varchar('name', { length: 255 }).notNull(),
+  description: text('description').notNull(),
+  category: varchar('category', { length: 20 }).notNull(),
+  basePrice: integer('base_price').notNull(),
+  sizes: jsonb('sizes').notNull(),
+  notes: jsonb('notes').notNull(),
+  olfactiveFamily: varchar('olfactive_family', { length: 100 }).notNull(),
+  isActive: boolean('is_active').notNull().default(true),
+  stock: integer('stock').notNull().default(0),
+  images: jsonb('images').notNull().default([]),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+})
